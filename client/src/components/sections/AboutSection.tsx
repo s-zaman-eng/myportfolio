@@ -1,6 +1,7 @@
 import { Server, Code, Cloud, FileCheck, Cpu } from 'lucide-react';
 import SkillCard from '@/components/ui/skill-card';
 import { motion } from 'framer-motion';
+import { researchMetrics } from '@/data/research-data';
 
 const AboutSection = () => {
   const skills = [
@@ -118,16 +119,18 @@ const AboutSection = () => {
             <h3 className="text-xl font-serif font-bold mb-4 text-[#14213D]">Citations</h3>
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm">All Time:</span>
-              <span className="font-semibold">92</span>
+              <span className="font-semibold">{researchMetrics.allTime.citations}</span>
             </div>
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm">h-index:</span>
-              <span className="font-semibold">3</span>
+              <span className="font-semibold">{researchMetrics.allTime.hIndex}</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-sm">i10-index:</span>
-              <span className="font-semibold">2</span>
+              <span className="font-semibold">{researchMetrics.allTime.i10Index}</span>
             </div>
+            <a href={researchMetrics.profileUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm font-semibold text-[#14213D] hover:underline">Google Scholar →</a>
+            <p className="mt-1 text-xs text-[#14213D]/70">{researchMetrics.snapshot} snapshot</p>
           </motion.div>
         </div>
         
