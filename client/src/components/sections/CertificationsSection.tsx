@@ -85,8 +85,9 @@ const CertificationsSection: React.FC = () => {
         <div className="mt-12 mx-auto flex max-w-2xl items-center gap-5 rounded-lg border border-[#FCA311]/40 p-6">
           <Award aria-hidden="true" className="h-10 w-10 shrink-0 text-[#FCA311]" />
           <div>
-            <h3 className="text-lg font-medium text-white">Fundamentals of Engineering (FE) Exam</h3>
-            <p className="mt-1 text-sm text-[#FCA311]">Passed</p>
+            <h3 className="text-lg font-medium text-white">NCEES Fundamentals of Engineering (FE) Examination</h3>
+            <p className="mt-1 text-sm font-medium text-[#FCA311]">Examination Successfully Completed</p>
+            <p className="mt-2 text-sm leading-relaxed text-[#E5E5E5]">A nationally recognized engineering examination and a key milestone on the pathway to Professional Engineer (PE) licensure.</p>
           </div>
         </div>
 
