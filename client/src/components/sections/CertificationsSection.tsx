@@ -37,6 +37,30 @@ const CertificationsSection: React.FC = () => {
   return (
     <section id="certifications" className="py-16 bg-[#14213D] text-white">
       <div className="container mx-auto px-4">
+        <div id="recognition" className="mx-auto mb-16 max-w-4xl scroll-mt-24">
+          <h2 className="mb-7 text-center text-3xl font-serif font-bold">Professional Recognition</h2>
+          <article className="rounded-xl border border-[#FCA311]/50 bg-white/5 p-6 shadow-lg sm:p-8">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#FCA311]/60 bg-[#FCA311]/10">
+                <Award aria-hidden="true" className="h-9 w-9 text-[#FCA311]" />
+              </div>
+              <div className="flex-1">
+                <div className="mb-2 text-xs font-semibold uppercase tracking-widest text-[#FCA311]">Public acknowledgment · 2026</div>
+                <h3 className="text-2xl font-serif font-bold text-white">City of New York | Cybersecurity Researcher Recognition</h3>
+                <p className="mt-3 leading-relaxed text-[#E5E5E5]">Publicly acknowledged by the City of New York's Vulnerability Disclosure Program for the responsible disclosure of a valid security vulnerability within municipal digital infrastructure.</p>
+                <a
+                  href="https://nyc.responsibledisclosure.com/hc/en-us/articles/20413464091155-Acknowledgements"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-2 font-semibold text-[#FCA311] hover:underline focus-visible:outline focus-visible:outline-[#FCA311]"
+                >
+                  Verify official recognition <ExternalLink aria-hidden="true" className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
         <div className="flex items-center justify-center gap-3 mb-12">
           <Award className="h-8 w-8 text-[#FCA311]" />
           <h2 className="text-3xl font-serif font-bold text-center">
