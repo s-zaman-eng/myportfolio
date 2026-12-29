@@ -40,7 +40,7 @@ const CertificationsSection: React.FC = () => {
         <div className="flex items-center justify-center gap-3 mb-12">
           <Award className="h-8 w-8 text-[#FCA311]" />
           <h2 className="text-3xl font-serif font-bold text-center">
-            Professional Certifications
+            Professional Certifications & Engineering Exams
           </h2>
         </div>
         
@@ -80,6 +80,14 @@ const CertificationsSection: React.FC = () => {
               </Button>
             </div>
           ))}
+        </div>
+
+        <div className="mt-12 mx-auto flex max-w-2xl items-center gap-5 rounded-lg border border-[#FCA311]/40 p-6">
+          <Award aria-hidden="true" className="h-10 w-10 shrink-0 text-[#FCA311]" />
+          <div>
+            <h3 className="text-lg font-medium text-white">Fundamentals of Engineering (FE) Exam</h3>
+            <p className="mt-1 text-sm text-[#FCA311]">Passed</p>
+          </div>
         </div>
 
         <div className="mt-14 text-center">
