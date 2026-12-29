@@ -3,13 +3,13 @@ import { motion } from 'framer-motion';
 import { researchMetrics, researchPublications } from '@/data/research-data';
 
 const PublicationsSection = () => {
-  const { allTime, since2021, profileUrl, snapshot } = researchMetrics;
-  const recentPercent = Math.round((since2021.citations / allTime.citations) * 100);
-  const earlierCitations = allTime.citations - since2021.citations;
+  const { allTime, profileUrl, snapshot } = researchMetrics;
+  const publicationCount = researchPublications.length;
+  const widelyCitedPercent = Math.round((allTime.i10Index / publicationCount) * 100);
   const metrics = [
-    { label: 'Total Citations', total: allTime.citations, recent: since2021.citations },
-    { label: 'h-index', total: allTime.hIndex, recent: since2021.hIndex },
-    { label: 'i10-index', total: allTime.i10Index, recent: since2021.i10Index }
+    { label: 'Verified Citations', total: allTime.citations },
+    { label: 'h-index', total: allTime.hIndex },
+    { label: 'i10-index', total: allTime.i10Index }
   ];
 
   return (
@@ -41,25 +41,24 @@ const PublicationsSection = () => {
                 <h4 className="text-sm text-[#14213D] mb-2">{metric.label}</h4>
                 <div className="flex items-end flex-wrap gap-2 justify-between">
                   <div className="text-3xl font-bold text-[#14213D]">{metric.total}</div>
-                  <div className="text-sm text-[#14213D]"><span className="font-semibold">{metric.recent}</span> since 2021</div>
                 </div>
               </div>
             ))}
           </div>
           <div className="bg-[#E5E5E5] rounded-lg p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-              <h4 className="text-lg font-serif font-bold text-[#14213D]">Citation Impact Since 2021</h4>
-              <span className="text-2xl font-bold text-[#14213D]">{recentPercent}%</span>
+              <h4 className="text-lg font-serif font-bold text-[#14213D]">Publications with 10+ Citations</h4>
+              <span className="text-2xl font-bold text-[#14213D]">{widelyCitedPercent}%</span>
             </div>
-            <div className="h-5 rounded-full overflow-hidden bg-[#14213D]/25" role="img" aria-label={since2021.citations + ' citations since 2021; ' + earlierCitations + ' earlier citations'}>
-              <motion.div initial={{ width: 0 }} whileInView={{ width: recentPercent + '%' }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="h-full bg-[#FCA311]" />
+            <div className="h-5 rounded-full overflow-hidden bg-[#14213D]/25" role="img" aria-label={allTime.i10Index + ' of ' + publicationCount + ' verified publications have at least 10 citations'}>
+              <motion.div initial={{ width: 0 }} whileInView={{ width: widelyCitedPercent + '%' }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="h-full bg-[#FCA311]" />
             </div>
             <div className="mt-4 flex flex-wrap justify-between gap-2 text-sm text-[#14213D]">
-              <span><strong>{since2021.citations}</strong> since 2021</span>
-              <span><strong>{earlierCitations}</strong> before 2021</span>
+              <span><strong>{allTime.i10Index}</strong> publications with 10+ citations</span>
+              <span><strong>{publicationCount}</strong> verified publications total</span>
             </div>
           </div>
-          <p className="mt-3 text-xs text-[#14213D]/70">Source: Google Scholar profile, {snapshot} snapshot.</p>
+          <p className="mt-3 text-xs text-[#14213D]/70">Source: Google Scholar citation counts for verified publications, {snapshot} snapshot.</p>
         </motion.div>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -73,9 +72,9 @@ const PublicationsSection = () => {
               <PublicationCard key={publication.title} {...publication} />
             ))}
           </div>
-          <p className="mt-4 text-xs text-[#14213D]/70">* Asterisk reproduced as displayed by Google Scholar. Citation counts reflect the profile snapshot above.</p>
+          <p className="mt-4 text-xs text-[#14213D]/70">* Asterisk reproduced as displayed by Google Scholar. Citation counts reflect the verified publication snapshot above.</p>
           <div className="mt-6 text-center">
-            <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="inline-flex px-5 py-3 rounded border border-[#14213D] text-[#14213D] font-semibold hover:bg-[#14213D] hover:text-white transition-colors">View full publication profile →</a>
+            <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="inline-flex px-5 py-3 rounded border border-[#14213D] text-[#14213D] font-semibold hover:bg-[#14213D] hover:text-white transition-colors">View Google Scholar profile →</a>
           </div>
         </motion.div>
       </div>

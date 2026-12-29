@@ -1,18 +1,13 @@
-// Google Scholar profile snapshot: December 2026.
-// Selected publications use counts from the same snapshot and publisher/Scholar links.
+// Google Scholar citation counts for verified publications only, December 2026.
+// Profile entries attributed to unrelated authors have been excluded from these metrics.
 export const researchMetrics = {
   "sourceLabel": "Google Scholar",
   "profileUrl": "https://scholar.google.com/citations?user=WbUqDG8AAAAJ&hl=en",
   "snapshot": "December 2026",
   "allTime": {
-    "citations": 383,
+    "citations": 356,
     "hIndex": 8,
     "i10Index": 8
-  },
-  "since2021": {
-    "citations": 361,
-    "hIndex": 8,
-    "i10Index": 7
   }
 };
 
