@@ -1,64 +1,41 @@
-import { motion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, ShieldCheck, MapPin } from 'lucide-react';
+import { researchMetrics } from '@/data/research-data';
 
-const HeroSection = () => {
+export default function HeroSection() {
+  const { allTime } = researchMetrics;
   return (
-    <section className="pt-24 bg-[#14213D] text-white">
-      <div className="container mx-auto px-4 py-16 md:py-24 flex flex-col md:flex-row items-center">
-        <motion.div 
-          className="md:w-1/2 mb-8 md:mb-0"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <h1 className="text-4xl md:text-5xl font-serif font-bold mb-4">Sums Uz Zaman</h1>
-          <h2 className="text-xl md:text-2xl mb-6 text-[#FCA311] font-light">
-            Cybersecurity Professional & Researcher
-          </h2>
-          <p className="text-lg mb-8 text-[#E5E5E5]">
-            Specializing in threat intelligence, malware analysis, and cloud security with a 
-            strong background in embedded systems and IoT security.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <button 
-              onClick={() => {
-                const contactSection = document.getElementById("contact");
-                if (contactSection) {
-                  contactSection.scrollIntoView({ behavior: "smooth" });
-                }
-              }}
-              className="bg-[#FCA311] text-[#14213D] font-semibold px-6 py-3 rounded shadow hover:bg-opacity-90 transition-all duration-300"
-            >
-              Get in Touch
-            </button>
-            <button 
-              onClick={() => {
-                const publicationsSection = document.getElementById("publications");
-                if (publicationsSection) {
-                  publicationsSection.scrollIntoView({ behavior: "smooth" });
-                }
-              }}
-              className="bg-transparent border-2 border-[#E5E5E5] text-white font-semibold px-6 py-3 rounded hover:bg-white hover:text-[#14213D] transition-all duration-300"
-            >
-              View Publications
-            </button>
+    <section id="top" className="portfolio-hero">
+      <div className="portfolio-shell portfolio-hero-grid">
+        <div className="portfolio-hero-copy">
+          <p className="portfolio-eyebrow portfolio-hero-eyebrow"><span className="portfolio-status-dot" /> CYBERSECURITY · INFRASTRUCTURE · RESEARCH</p>
+          <h1>Sums <span>Uz Zaman</span></h1>
+          <p className="portfolio-hero-heading">Securing real-world systems.<br/>Advancing applied security research.</p>
+          <p className="portfolio-hero-description">Cybersecurity professional and systems administrator with a master's degree in cybersecurity, an electrical engineering foundation, and hands-on experience protecting production networks and infrastructure.</p>
+          <div className="portfolio-hero-actions">
+            <a className="portfolio-button portfolio-button-gold" href="#experience">Explore my experience <ArrowRight size={19} aria-hidden="true"/></a>
+            <a className="portfolio-button portfolio-button-outline" href="#publications">View research <ArrowUpRight size={18} aria-hidden="true"/></a>
           </div>
-        </motion.div>
-        <motion.div 
-          className="md:w-1/2 flex justify-center"
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-        >
-          <div className="w-64 h-64 rounded-full bg-[#FCA311] flex items-center justify-center text-[#14213D] text-5xl font-bold">
-            SUZ
+          <p className="portfolio-location"><MapPin size={16} aria-hidden="true"/> Queens, New York · Open to cybersecurity opportunities and research collaboration</p>
+        </div>
+        <aside className="portfolio-hero-panel" aria-label="Career highlights">
+          <div className="portfolio-panel-top">
+            <span className="portfolio-panel-kicker">CAREER HIGHLIGHTS</span>
+            <ShieldCheck size={30} aria-hidden="true"/>
           </div>
-        </motion.div>
+          <a href="#recognition" className="portfolio-recognition-highlight">
+            <span className="portfolio-card-eyebrow">CITY OF NEW YORK · 2026</span>
+            <strong>Publicly acknowledged security researcher</strong>
+            <span>Responsible vulnerability disclosure <ArrowUpRight size={15} aria-hidden="true"/></span>
+          </a>
+          <div className="portfolio-proof-grid">
+            <div><strong>{allTime.citations}</strong><span>Verified citations</span></div>
+            <div><strong>{allTime.hIndex}</strong><span>h-index</span></div>
+            <div><strong>3</strong><span>CompTIA certifications</span></div>
+            <div><strong>FE</strong><span>NCEES examination passed</span></div>
+          </div>
+          <div className="portfolio-panel-bottom">M.S. Cybersecurity · CCNY <span> / </span> B.Sc. EEE · BUET</div>
+        </aside>
       </div>
-      <svg className="w-full h-16 text-white" preserveAspectRatio="none" viewBox="0 0 100 100">
-        <path d="M0,0 C50,100 80,100 100,0 L100,100 L0,100 Z" fill="currentColor"></path>
-      </svg>
     </section>
   );
-};
-
-export default HeroSection;
+}

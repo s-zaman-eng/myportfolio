@@ -1,97 +1,39 @@
-import { useState, useEffect } from "react";
-import { Link, useLocation } from "wouter";
-import { Menu, X } from "lucide-react";
+import { useState } from 'react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 
-const Header = () => {
+const navigation = [
+  { label: 'Experience', id: 'experience' },
+  { label: 'Skills', id: 'about' },
+  { label: 'Recognition', id: 'recognition' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Research', id: 'publications' },
+  { label: 'Education', id: 'education' },
+];
+
+export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrollActive, setScrollActive] = useState(false);
-  const [location] = useLocation();
-
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
-
-  // Handle scroll effect
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollActive(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  // Close mobile menu on section navigation
-  const handleNavClick = (sectionId: string) => {
-    setIsOpen(false);
-    
-    // Smooth scroll to section
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
-  const navItems = [
-    { label: "About", id: "about" },
-    { label: "Experience", id: "experience" },
-    { label: "Publications", id: "publications" },
-    { label: "Projects", id: "projects" },
-    { label: "Education", id: "education" },
-    { label: "Certifications", id: "certifications" },
-    { label: "Contact", id: "contact" },
-  ];
+  const close = () => setIsOpen(false);
 
   return (
-    <header className={`fixed w-full bg-white shadow-md z-50 transition-all duration-300 ${
-      scrollActive ? "py-2" : "py-4"
-    }`}>
-      <nav className="container mx-auto px-4 flex items-center justify-between">
-        <Link href="/" className="text-xl font-serif font-bold text-[#14213D]">
-          Sums Uz Zaman
-        </Link>
-        
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex space-x-8">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => handleNavClick(item.id)}
-              className="text-[#14213D] hover:text-[#FCA311] transition-colors duration-300"
-            >
-              {item.label}
-            </button>
-          ))}
+    <header className="portfolio-header">
+      <nav className="portfolio-shell portfolio-nav" aria-label="Main navigation">
+        <a href="#top" className="portfolio-brand" onClick={close} aria-label="Sums Uz Zaman home">
+          <span className="portfolio-mark">SZ</span><span>Sums Uz Zaman</span>
+        </a>
+        <div className="portfolio-desktop-nav">
+          {navigation.map(item => <a key={item.id} href={'#' + item.id}>{item.label}</a>)}
+          <a className="portfolio-nav-cta" href="#contact">Contact <ArrowUpRight size={14} aria-hidden="true" /></a>
         </div>
-        
-        {/* Mobile Navigation Toggle */}
-        <button 
-          onClick={toggleMenu} 
-          className="md:hidden text-[#14213D] focus:outline-none"
-          aria-label="Toggle mobile menu"
-        >
+        <button type="button" className="portfolio-menu-toggle" onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? 'Close menu' : 'Open menu'} aria-expanded={isOpen} aria-controls="mobile-navigation">
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </nav>
-      
-      {/* Mobile Menu */}
-      <div className={`md:hidden bg-white shadow-md ${isOpen ? "block" : "hidden"}`}>
-        <div className="container mx-auto px-4 py-2 flex flex-col space-y-3">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => handleNavClick(item.id)}
-              className="text-[#14213D] hover:text-[#FCA311] py-2 transition-colors duration-300"
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-      </div>
+      {isOpen && <div id="mobile-navigation" className="portfolio-mobile-nav portfolio-shell">
+        {[...navigation, {label: 'Contact', id: 'contact'}].map(item =>
+          <a key={item.id} href={'#' + item.id} onClick={close}>{item.label}</a>
+        )}
+      </div>}
     </header>
   );
-};
-
-export default Header;
+}

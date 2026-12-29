@@ -5,21 +5,20 @@ import { Cpu, AlertTriangle, Wifi, Cloud, Database, Bluetooth, Activity, Search 
 
 const ProjectsSection = () => {
   const [showAllProjects, setShowAllProjects] = useState(false);
-  const [loadingMore, setLoadingMore] = useState(false);
   const [displayedProjects, setDisplayedProjects] = useState<any[]>([]);
 
   const initialProjects = [
     {
       title: "AI-Based Intrusion Detection System",
       year: "2024",
-      description: "Designed and implemented an AI-powered IDS using Python, TensorFlow, and network simulation tools, significantly boosting real-time threat detection accuracy. Tailored for IoT and self-driving car systems, enabling the early detection of zero-day attacks.",
+      description: "Designed an AI-based intrusion detection system using Python, TensorFlow and network simulation. Achieved 98.3% accuracy in an experimental evaluation of connected-vehicle and IoT intrusion detection data.",
       technologies: ["Python", "TensorFlow", "Network Security", "IoT"],
       icon: <Cpu className="h-16 w-16 text-[#FCA311]" />
     },
     {
       title: "Malware Reverse Engineering",
       year: "2024",
-      description: "Analyzed advanced malware samples (Operation Triangulation/Pegasus, DoublePulsar) in a sandboxed environment. Examined assembly code, runtime behavior, and network activity to develop mitigation strategies. Documented findings and recommended countermeasures.",
+      description: "Investigated advanced malware techniques and samples in controlled research environments using Ghidra, IDA, Wireshark and memory analysis. Documented observed behavior, indicators and defensive remediation insights.",
       technologies: ["Reverse Engineering", "Assembly", "Malware Analysis", "Sandboxing"],
       icon: <AlertTriangle className="h-16 w-16 text-[#FCA311]" />
     },
@@ -50,7 +49,7 @@ const ProjectsSection = () => {
     {
       title: "Bluetooth Low Energy Sniffer Device",
       year: "2022",
-      description: "Designed a BLE sniffer with an nRF51822 SoC and Wireshark for packet analysis. Captured BLE communications from nearby devices and logged results for further examination. Implemented a user-friendly GUI using Qt.",
+      description: "Designed a BLE sniffer with an nRF51822 SoC and Wireshark for packet analysis. Captured and analyzed BLE traffic in a controlled project environment. Implemented a user-friendly GUI using Qt.",
       technologies: ["BLE", "nRF51822", "Wireshark", "Qt"],
       icon: <Bluetooth className="h-16 w-16 text-[#FCA311]" />
     },
@@ -85,11 +84,7 @@ const ProjectsSection = () => {
   }, []);
   
   const handleLoadMore = () => {
-    setLoadingMore(true);
-    setTimeout(() => {
-      setShowAllProjects(true);
-      setLoadingMore(false);
-    }, 1000);
+    setShowAllProjects(true);
   };
 
   const containerVariants = {
@@ -123,7 +118,7 @@ const ProjectsSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          Projects
+          Selected Security & Engineering Projects
         </motion.h2>
         
         <motion.div 
@@ -162,10 +157,9 @@ const ProjectsSection = () => {
           >
             <button 
               onClick={handleLoadMore} 
-              className={`bg-[#14213D] text-white px-6 py-3 rounded shadow hover:bg-opacity-90 transition-all duration-300 ${loadingMore ? 'opacity-75 cursor-wait' : ''}`}
-              disabled={loadingMore}
+              className="portfolio-button portfolio-button-dark"
             >
-              {loadingMore ? 'Loading...' : 'Load More Projects'}
+              View more projects
             </button>
           </motion.div>
         )}

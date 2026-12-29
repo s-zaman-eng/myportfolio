@@ -1,3 +1,4 @@
+import './portfolio-overhaul.css';
 import HeroSection from '@/components/sections/HeroSection';
 import AboutSection from '@/components/sections/AboutSection';
 import ExperienceSection from '@/components/sections/ExperienceSection';
@@ -11,11 +12,11 @@ const Home = () => {
   return (
     <>
       <HeroSection />
+      <ExperienceSection />
       <AboutSection />
       <CertificationsSection />
-      <ExperienceSection />
-      <PublicationsSection />
       <ProjectsSection />
+      <PublicationsSection />
       <EducationSection />
       <ContactSection />
     </>

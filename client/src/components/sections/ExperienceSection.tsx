@@ -1,142 +1,58 @@
-import { Briefcase, User, DollarSign, Building, Lightbulb, FileText } from 'lucide-react';
-import TimelineItem from '@/components/ui/timeline-item';
-import { motion } from 'framer-motion';
+import { Briefcase, Shield, Terminal, GraduationCap } from 'lucide-react';
 
-const ExperienceSection = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
-  };
+const responsibilities = [
+  'Maintain production network and server infrastructure across routers, switches, Cisco firewalls, VPN endpoints, and Windows/Linux platforms.',
+  'Administer Active Directory, DNS and DHCP, applying security controls and operational improvements to strengthen service reliability.',
+  'Conduct vulnerability assessments with Nessus and coordinate remediation, security patching and NIST-aligned hardening.',
+  'Tune IDS/IPS configurations and develop Suricata and regex-based detection logic for phishing, suspicious traffic and emerging threats.',
+  'Investigate infrastructure and security incidents, contribute to forensic analysis and recovery, and support business continuity.',
+];
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5
-      }
-    }
-  };
+const affiliations = [
+  ['Assistant General Secretary', 'BUET Robotics Society · 2016'],
+  ['Treasurer', 'IEEE BUET Student Branch · 2016–2017'],
+  ['Organizing Secretary', 'BUET Robotics Society · 2017'],
+  ['Student Activity Coordinator', 'IEEE Robotics & Automation Society, Bangladesh · 2018–2019'],
+  ['Paper Reviewer', 'ICDCS 2019 · PerCom 2020'],
+];
 
-  const affiliations = [
-    {
-      title: "Assistant General Secretary",
-      organization: "BUET Robotics Society (2016)",
-      icon: <User className="h-6 w-6" />
-    },
-    {
-      title: "Treasurer",
-      organization: "IEEE BUET Student Branch (2016-2017)",
-      icon: <DollarSign className="h-6 w-6" />
-    },
-    {
-      title: "Organizing Secretary",
-      organization: "BUET Robotics Society (2017)",
-      icon: <Building className="h-6 w-6" />
-    },
-    {
-      title: "Student Activity Coordinator",
-      organization: "IEEE Robotics & Automation Society (RAS) - Bangladesh (2018-2019)",
-      icon: <Lightbulb className="h-6 w-6" />
-    },
-    {
-      title: "Paper Reviewer",
-      organization: "ICDCS 2019, PerCom 2020",
-      icon: <FileText className="h-6 w-6" />
-    }
-  ];
-
+export default function ExperienceSection() {
   return (
-    <section id="experience" className="py-16 bg-[#14213D] text-white">
-      <div className="container mx-auto px-4">
-        <motion.h2 
-          className="text-3xl font-serif font-bold mb-12 text-center"
-          initial={{ opacity: 0, y: -10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          Professional Experience
-        </motion.h2>
-        
-        <motion.div 
-          className="relative pl-10 md:pl-16 space-y-12"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          {/* Experience Item 1 */}
-          <motion.div variants={itemVariants}>
-            <TimelineItem 
-              title="Network & Server Maintenance Specialist"
-              organization="AK Consulting Services Inc., New York, NY"
-              date="September 2024 - Present"
-              icon={<Briefcase className="h-4 w-4 text-[#14213D]" />}
-            >
-              <ul className="list-disc pl-5 space-y-2 text-[#E5E5E5]">
-                <li>Oversee and maintain routers, switches, firewalls, and VPNs to optimize network performance and security.</li>
-                <li>Administer Windows and Linux servers (AD, DNS, DHCP) for seamless operations.</li>
-                <li>Implement security best practices, conduct vulnerability assessments, and deploy timely patches.</li>
-                <li>Investigated & resolved network incidents, reducing average downtime by 30% improving service availability.</li>
-                <li>Collaborate on cybersecurity policies, incident response planning, and penetration tests.</li>
-                <li>Contribute to forensic analysis and recovery measures to ensure business continuity.</li>
-              </ul>
-            </TimelineItem>
-          </motion.div>
-          
-          {/* Experience Item 2 */}
-          <motion.div variants={itemVariants}>
-            <TimelineItem 
-              title="IT Support Specialist / Cybersecurity Intern"
-              date="Previous Experience"
-              icon={<Briefcase className="h-4 w-4 text-[#14213D]" />}
-            >
-              <ul className="list-disc pl-5 space-y-2 text-[#E5E5E5]">
-                <li>Provided Tier 1 and 2 support for hardware, software, and network issues in a fast-paced environment.</li>
-                <li>Managed incident ticketing systems (ServiceNow, Jira) and prioritized technical tasks.</li>
-                <li>Assisted with virtualization (VMware, Hyper-V) and endpoint security (CrowdStrike, Symantec).</li>
-                <li>Automated administrative tasks via Bash and PowerShell scripting.</li>
-              </ul>
-            </TimelineItem>
-          </motion.div>
-        </motion.div>
-        
-        {/* Affiliations & Leadership Section */}
-        <motion.div 
-          className="mt-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-        >
-          <h3 className="text-2xl font-serif font-bold mb-8 text-center">Affiliations & Leadership</h3>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {affiliations.map((affiliation, index) => (
-              <div key={index} className="bg-[#14213D] bg-opacity-40 border border-[#FCA311] rounded-lg p-6">
-                <div className="flex items-start">
-                  <div className="mr-4 text-[#FCA311]">
-                    {affiliation.icon}
-                  </div>
-                  <div>
-                    <h4 className="font-serif font-bold mb-1">{affiliation.title}</h4>
-                    <p className="text-sm text-[#E5E5E5]">{affiliation.organization}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
+    <section id="experience" className="portfolio-section portfolio-section-white">
+      <div className="portfolio-shell">
+        <div className="portfolio-section-intro">
+          <p className="portfolio-eyebrow">01 / PROFESSIONAL EXPERIENCE</p>
+          <h2>Production-minded security.</h2>
+          <p>Hands-on experience maintaining secure networks, supporting incident response and improving detection and reliability in operational environments.</p>
+        </div>
+        <article className="portfolio-experience-card">
+          <div className="portfolio-experience-head">
+            <div className="portfolio-domain-icon"><Briefcase size={25} aria-hidden="true"/></div>
+            <div><h3>Network & Server Maintenance Specialist</h3><p>AK Consulting Services Inc. · New York, NY</p></div>
+            <span className="portfolio-time-pill">2024 – Present</span>
           </div>
-        </motion.div>
+          <div className="portfolio-impact-grid">
+            <div><strong>30%</strong><span>Reduction in average downtime contributed to</span></div>
+            <div><strong>25%</strong><span>Reduction in detection false positives contributed to</span></div>
+          </div>
+          <ul className="portfolio-bullets">{responsibilities.map(item => <li key={item}>{item}</li>)}</ul>
+        </article>
+        <div className="portfolio-training-card">
+          <div className="portfolio-domain-icon"><Terminal size={25} aria-hidden="true"/></div>
+          <div><p className="portfolio-card-eyebrow">ADVANCED SECURITY TRAINING · 2025</p>
+          <h3>DEF CON 33</h3>
+          <p>Hands-on workshops in Ghidra automation, binary reverse engineering, WinDbg Time Travel Debugging and defensive detection resilience.</p>
+          <div className="portfolio-tag-list"><span>Reverse engineering</span><span>Malware triage</span><span>Runtime debugging</span><span>Detection engineering</span></div></div>
+        </div>
+        <details className="portfolio-details">
+          <summary><Shield size={18} aria-hidden="true"/> Earlier IT support & cybersecurity experience</summary>
+          <p>Tier 1/2 technical support, incident ticketing, endpoint security and virtualization support, plus Bash and PowerShell administration.</p>
+        </details>
+        <details className="portfolio-details">
+          <summary><GraduationCap size={18} aria-hidden="true"/> Professional affiliations & leadership</summary>
+          <ul className="portfolio-affiliations">{affiliations.map(([role, org]) => <li key={role}><strong>{role}</strong><span>{org}</span></li>)}</ul>
+        </details>
       </div>
     </section>
   );
-};
-
-export default ExperienceSection;
+}
